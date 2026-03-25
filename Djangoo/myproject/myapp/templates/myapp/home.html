@@ -1,0 +1,62 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+<div class="container">
+    <div class="container">
+        <h1 class="text-center">Add New Member</h1>
+        </div>
+        <div class="container">
+            <form action="" method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="contact" class="form-label">Contact</label>
+                    <input type="text" class="form-control" id="contact" name="contact" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Member</button>
+            </form>
+        </div>
+    </div>
+
+
+<div class="text-center">
+    <h1>Welcome to My Django Website</h1>
+    <p>Building modern web apps with Django</p>
+</div>
+<div class="members">
+    <h2>Our Members</h2>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for member in members %}
+            <tr>
+                <td>{{ member.name }}</td>
+                <td>{{ member.email }}</td>
+                <td>{{ member.contact }}</td>
+                <td>
+                    <a href="{% url 'update_member' member.id %}" class="btn btn-warning btn-sm">Update</a>
+                    <a href="{% url 'delete_member' member.id %}" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No members found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
